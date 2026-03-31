@@ -109,7 +109,7 @@ pip install matlabengine
 ```
 
 ⚠️ Cần cài MATLAB (khuyến nghị R2019+)
-Nếu không cài được thì cần xóa cái chỉ số này trong file eval_one_image.py để chỉ chạy các chỉ số code Python.
+* Nếu không cài được thì cần xóa cái chỉ số này trong file eval_one_image.py để chỉ chạy các chỉ số code Python.
 ---
 
 ### ▶️ Chạy
