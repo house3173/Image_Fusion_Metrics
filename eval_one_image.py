@@ -8,6 +8,13 @@ import matlab.engine
 eng = matlab.engine.start_matlab()
 eng.addpath("metric_matlab", nargout=0)
 
+def safe_compute(func, *args, default=0, **kwargs):
+    try:
+        return func(*args, **kwargs)
+    except Exception as e:
+        print(f"Error in {func.__name__}: {e}")
+        return default
+
 def evaluation_one(ir_name, vi_name, f_name):
     f_img = Image.open(f_name).convert('L')
     ir_img = Image.open(ir_name).convert('L')
@@ -25,26 +32,26 @@ def evaluation_one(ir_name, vi_name, f_name):
     vi_img_eng = eng.imread(vi_name)
     f_img_eng = eng.imread(f_name)
 
-    EN = EN_function(f_img_int)
-    MI = MI_function(ir_img_int, vi_img_int, f_img_int, gray_level=256)
-    SF = SF_function(f_img_double)
-    SD = SD_function(f_img_double)
-    MLI = MLI_function(f_img_double)
-    AG = AG_function(f_img_double)
-    PSNR = PSNR_function(ir_img_double, vi_img_double, f_img_double)
-    MSE = MSE_function(ir_img_double, vi_img_double, f_img_double)
-    VIF = VIF_function(ir_img_double, vi_img_double, f_img_double)
-    VIFF = eng.VIFF(ir_img_eng, vi_img_eng, f_img_eng)
-    Chen = eng.Chen(ir_img_eng, vi_img_eng, f_img_eng)
-    ChenBlum = eng.ChenBlum(ir_img_eng, vi_img_eng, f_img_eng)
-    CC = CC_function(ir_img_double, vi_img_double, f_img_double)
-    SCD = SCD_function(ir_img_double, vi_img_double, f_img_double)
-    NCIE = eng.NCIE(ir_img_eng, vi_img_eng, f_img_eng)
-    Qabf = Qabf_function(ir_img_double, vi_img_double, f_img_double)
-    Nabf = Nabf_function(ir_img_double, vi_img_double, f_img_double)
-    SSIM = SSIM_function(ir_img_double, vi_img_double, f_img_double)
-    MS_SSIM = MS_SSIM_function(ir_img_double, vi_img_double, f_img_double)
-    # return EN, MI, SF, AG, SD, MLI, CC, SCD, NCIE, VIF, VIFF, Chen, ChenBlum, MSE, PSNR, Qabf, Nabf, SSIM, MS_SSIM
+    EN = safe_compute(EN_function, f_img_int)
+    MI = safe_compute(MI_function, ir_img_int, vi_img_int, f_img_int, gray_level=256)
+    SF = safe_compute(SF_function, f_img_double)
+    SD = safe_compute(SD_function, f_img_double)
+    MLI = safe_compute(MLI_function, f_img_double)
+    AG = safe_compute(AG_function, f_img_double)
+    PSNR = safe_compute(PSNR_function, ir_img_double, vi_img_double, f_img_double)
+    MSE = safe_compute(MSE_function, ir_img_double, vi_img_double, f_img_double)
+    VIF = safe_compute(VIF_function, ir_img_double, vi_img_double, f_img_double)
+    VIFF = safe_compute(VIFF_function, ir_img_double, vi_img_double, f_img_double)
+    Chen = safe_compute(eng.Chen, ir_img_eng, vi_img_eng, f_img_eng)
+    ChenBlum = safe_compute(eng.ChenBlum, ir_img_eng, vi_img_eng, f_img_eng)
+    CC = safe_compute(CC_function, ir_img_double, vi_img_double, f_img_double)
+    SCD = safe_compute(SCD_function, ir_img_double, vi_img_double, f_img_double)
+    NCIE = safe_compute(eng.NCIE, ir_img_eng, vi_img_eng, f_img_eng)
+    Qabf = safe_compute(Qabf_function, ir_img_double, vi_img_double, f_img_double)
+    Nabf = safe_compute(Nabf_function, ir_img_double, vi_img_double, f_img_double)
+    SSIM = safe_compute(SSIM_function, ir_img_double, vi_img_double, f_img_double)
+    MS_SSIM = safe_compute(MS_SSIM_function, ir_img_double, vi_img_double, f_img_double)
+
     return EN, MI, NCIE, SF, AG, SD, MLI, Qabf, Nabf, SSIM, MS_SSIM, CC, SCD, VIF, VIFF, Chen, ChenBlum, MSE, PSNR
 
 

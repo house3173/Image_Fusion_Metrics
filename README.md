@@ -10,7 +10,6 @@ ImageFusionMetrics/
 ├── metric_matlab/
 │   ├── Chen.m
 │   ├── ChenBlum.m
-│   ├── VIFF.m
 │   ├── NCIE.m
 │   └── ...
 │
@@ -33,7 +32,6 @@ ImageFusionMetrics/
   Chứa các metric phức tạp được cài đặt bằng MATLAB:
   - Chen
   - ChenBlum
-  - VIFF
   - NCIE  
   → Được gọi từ Python thông qua `matlab.engine`
 
@@ -104,12 +102,14 @@ ImageFusionMetrics/
 
 ### 🔧 Yêu cầu
 
+Hiện tại nếu cần các chỉ số Chen, ChenBlum và NCIE thì hãy cài thư viện này. Nếu không thì bỏ qua.
+
 ```bash
 pip install matlabengine
 ```
 
 ⚠️ Cần cài MATLAB (khuyến nghị R2019+)
-Nếu không cài được thì cần xóa cái chỉ số này trong file eval_one_image.py để chỉ chạy các chỉ số code Python.
+
 ---
 
 ### ▶️ Chạy
@@ -118,12 +118,14 @@ Nếu không cài được thì cần xóa cái chỉ số này trong file eval_
 
 ```bash
 python eval_one_image.py
+python eval_one_image_non_matlab.py
 ```
 
 #### Đánh giá toàn bộ dataset
 
 ```bash
 python evaluate.py
+python evaluate_non_matlab.py
 ```
 
 ---
@@ -131,8 +133,8 @@ python evaluate.py
 ## ⚠️ Lưu ý
 
 - Cần chỉnh sửa đường dẫn trong:
-  - eval_one_image.py  
-  - evaluate.py  
+  - eval_one_image.py  / eval_one_image_non_matlab.py
+  - evaluate.py  / evaluate_non_matlab.py
 - Đảm bảo cấu trúc thư mục đúng  
 
 ---
