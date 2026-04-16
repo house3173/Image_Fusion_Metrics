@@ -51,6 +51,12 @@ ImageFusionMetrics/
   - Đánh giá toàn bộ dataset  
   - So sánh nhiều phương pháp fusion  
 
+- **eval_one_image_non_matlab.py**  
+  - Đánh giá toàn bộ metric cho 1 cặp ảnh (bỏ qua các chỉ số dựa trên Matlab gồm NCIE, Chen, ChenBlum)
+
+- **evaluate_non_matlab.py**  
+  - Đánh giá toàn bộ dataset  
+  - So sánh nhiều phương pháp fusion (bỏ qua các chỉ số dựa trên Matlab gồm NCIE, Chen, ChenBlum)
 ---
 
 ## 📏 2. Các chỉ số đánh giá
